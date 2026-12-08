@@ -47,7 +47,7 @@
       <p class="theme-lede">Hardware, partners and legacy systems all have to agree on what a single item is and where it is. The platform that makes them agree is a product too: its APIs (the interfaces other software calls) and its events are services other teams rely on.</p>
       <dl class="case-sum">
         <div><dt>Problem</dt><dd>Stores, warehouses, vendors and the ERP (the company's finance and inventory system) each held their own view of an item.</dd></div>
-        <div><dt>Role</dt><dd>At On, the Zurich-based global sportswear brand, led the RFID (radio-frequency identification) technology workstream from factory shipment to 100+ stores, with 5 developers, 3 vendors and a CHF 250K+ yearly budget for vendors and engineering. Also led the Digital Twin platform.</dd></div>
+        <div><dt>Role</dt><dd>At On, the Zurich-based global sportswear brand, joined as Senior Technical Product Manager for platform integrations and led the RFID (radio-frequency identification) technology workstream from factory shipment to 100+ stores, with 5 developers, 3 vendors and a CHF 250K+ yearly budget for vendors and engineering. Also led the Digital Twin platform, which grew out of that work.</dd></div>
         <div><dt>Result</dt><dd><b>&gt;99.9%</b> item traceability across supply chain, warehouses and <b>100+</b> stores, up from manual barcode reads. <b>40M+</b> items a year, each recording events from production to recycling, with <b>70%</b> fewer manual interventions. Business cases planning <b>$5M+</b> a year in savings by the third year.</dd></div>
       </dl>
       <figure class="viz sketch" data-viz="data">
@@ -55,6 +55,16 @@
         <svg class="viz-svg" viewBox="0 0 360 452" role="img" aria-label="A diagram. RFID and QR codes read each item in the supply chain, at the warehouse, in the store and by the customer. Every read goes into one Digital Twin record per item instance, tracked globally and synchronised with ERP (enterprise resource planning) financial records. Manual interventions fell by 70%, more than 99.9% of items are traceable across supply chain, warehouses and 100+ stores, and the business cases plan $5M+ a year in savings."></svg>
       </figure>
     </div>
+    <section class="case-sec">
+      <div class="wrap">
+        <h2>How the Digital Twin started</h2>
+        <div class="prose">
+          <p>The RFID integration inherited at the start was off course, built on the wrong requirements. Watching store teams at work and simulating their routines showed what it had to do. So it was rebuilt from scratch on item-level data: the Electronic Product Code (EPC), which identifies each single item, instead of barcode data, which only says which product it is. That rebuild became the Digital Twin.</p>
+          <p>Events from factories, freight forwarders, warehouses, stores and customers now land in one EPC information system and change the state of the item they describe. The serial behind each OnCode QR code, the authenticity code printed on the product, was mapped to the same EPC. A customer's scan after purchase reaches the same record as a scan in the warehouse.</p>
+          <p>The product work covered requirements, the workflow, and coordinating engineering with the RFID and QR code vendors (Nedap and Digimarc). It also conceived an in-house serialisation service, which guards against leaked labels and makes authenticity checks stronger, and an API that reads and writes customer interactions by item serial. A further step had third-party logistics warehouses send their RFID events straight to On, for more control at a lower cost.</p>
+        </div>
+      </div>
+    </section>
     <section class="case-sec">
       <div class="wrap">
         <h2>How it works</h2>
