@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<script>try{var c=localStorage.getItem("color-scheme");if(c)document.querySelector('meta[name="color-scheme"]').content=c}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital twins are the context AI needs · Mikael Dell'Anna</title>
+<meta name="description" content="A digital twin keeps software in step with the physical world, item by item. That makes it the best context an AI model can get for real operations.">
+<meta property="og:title" content="Digital twins are the context AI needs">
+<meta property="og:description" content="A digital twin keeps software in step with the physical world, item by item. That makes it the best context an AI model can get for real operations.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.dellanna.pm/og.png">
+<meta property="article:published_time" content="2026-12-08">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Mikael Dell&#39;Anna, dellanna.pm home"><span class="brand-name" aria-hidden="true">dellanna<span><b>.</b>pm</span></span></a>
+    <nav class="tabs" id="sections" aria-label="Pages">
+      <a href="../index.html#work">Case studies</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../articles.html" aria-current="page">Articles</a>
+    </nav>
+    <button class="theme" id="theme" type="button">
+      <span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span class="visually-hidden">Switch to dark theme</span></span>
+      <span class="to-light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="visually-hidden">Switch to light theme</span></span>
+    </button>
+    <button class="theme menu" id="menu" type="button" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bar b1" d="M4 7h16"/><path class="bar b2" d="M4 12h16"/><path class="bar b3" d="M4 17h16"/></svg><span class="visually-hidden">Menu</span></button>
+  </div>
+</header>
+<main class="wrap article" id="content">
+  <h1>Digital twins are the context AI needs</h1>
+  <p class="meta">Mikael Dell'Anna · <time datetime="2026-12-08">8 December 2026</time> · 5 min read</p>
+  <figure class="art"><svg class="sketch" data-viz="rfid" viewBox="0 0 640 360" width="640" height="360" aria-hidden="true"></svg></figure>
+
+  <p>An AI model can only be as good as what it knows about the case in front of it. For anything physical, such as a product, a shipment or a shelf in a store, that knowledge usually sits in a dozen systems, each with its own partial view. A digital twin brings it together: software that represents each real thing and changes every time something happens to it.</p>
+  <p>From 2024 to 2026 I led the Digital Twin platform at a global sportswear brand. The lesson I keep coming back to is simple. The twin is the context AI has been missing.</p>
+
+  <h2>1. A twin records what happened, one item at a time</h2>
+  <p>Our twin grew out of an RFID (radio-frequency identification) integration that had gone off course. Its first design worked with barcode data, which says what kind of product something is. We rebuilt it on the Electronic Product Code (EPC), which identifies each single item. Every event from factories, freight forwarders, warehouses, stores and customers now changes the state of one item's record. More than 40 million items a year carry that history: made, shipped, received, sold, returned, claimed under warranty, checked for authenticity.</p>
+
+  <h2>2. Context turns a guess into a lookup</h2>
+  <p>Ask a model whether a product is genuine and it can only guess from a photo. Give it the item's record, with where it was made, where it was sold and every scan since, and the question becomes a lookup with judgement on top. That is how our authenticity app worked. It matched the QR code on a product to the item's serial, showed its origin and supply-chain history, and flagged scan patterns that suggested a cloned code. Legal teams used it to validate items held at customs.</p>
+  <p>The same record answers commercial questions too. Knowing where an item was made, sold and to whom makes grey-market sales traceable and fake warranty requests easy to spot.</p>
+
+  <h2>3. Standards make the context portable</h2>
+  <p>Modelling the twin on EPC events, and using Global Location Numbers (GLN, the standard IDs for sites and docks), looked like technical detail at the time. In practice they decided how fast a new partner or use case could join. The same holds for an AI agent: events in a known, shared format are far easier to reason over than data pieced together from five internal tools.</p>
+
+  <h2>4. Observe the work before you model it</h2>
+  <p>Interviews told us how stores managed inventory. Watching them showed how they really did it, including their use of virtual locations for damaged goods and visual merchandising. A twin built from the interview version would have handed any model the wrong picture of the world. We rebuilt the retail data model before rollout, while the change was still cheap.</p>
+
+  <h2>5. Put the know-how next to the data</h2>
+  <p>A twin also needs the knowledge around it: how to call its APIs (the interfaces other software uses), how to set up a new store or read point. We put that into a RAG (retrieval-augmented generation) system on Gemini Agents and NotebookLM, which answers only from approved documents. Stakeholders now unblock their own operations, and the platform team spends its time on the platform.</p>
+
+  <h2>6. Exceptions are where AI earns its place</h2>
+  <p>Above 99.9% traceability, the small remainder still made most of the work across more than 100 stores. A Pareto analysis of support tickets picked the few features that mattered, and that cut manual interventions by 70%. A twin shows exactly which items left the expected path. Sorting those exceptions, explaining them and proposing a fix is the right job for AI, with a person or a rule making the final call.</p>
+
+  <p>If you are weighing AI for operations, start with one question: do your systems agree on what a single thing is and where it is? Once they do, the model has solid ground to work from.</p>
+
+
+  <a class="btn back" href="../articles.html">← All articles</a>
+</main>
+  <section id="contact" tabindex="-1" class="contact">
+    <div class="wrap">
+      <h2 class="sec-title">Let's talk about your product</h2>
+      <p class="section-lede">Based in Zurich. Building something where hardware, data or AI meet the customer? I'm looking forward to hearing what you are working on.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:mikael@dellanna.pm?subject=Hello%20Mikael">mikael@dellanna.pm</a>
+      </div>
+    </div>
+  </section>
+<footer class="wrap foot"><span>© 2026 Mikael Dell'Anna</span><a href="../privacy.html">Privacy and cookies</a><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></footer>
+<script type="module" src="../viz.js"></script>
+<script type="module" src="../shell.js"></script>
+<script type="module" src="../consent.js"></script>
+</body>
+</html>
