@@ -59,9 +59,9 @@
       <div class="wrap">
         <h2>How the Digital Twin started</h2>
         <div class="prose">
-          <p>The RFID integration inherited at the start was off course, built on the wrong requirements. Watching store teams at work and simulating their routines showed what it had to do. So it was rebuilt from scratch on item-level data: the Electronic Product Code (EPC), which identifies each single item, instead of barcode data, which only says which product it is. That rebuild became the Digital Twin.</p>
+          <p>The RFID integration inherited at the start was off course, built on the wrong requirements. Watching store teams at work and simulating their routines showed what it had to do, including how stores used virtual locations to track damaged and non-sellable goods. So it was rebuilt from scratch on item-level data: the Electronic Product Code (EPC), which identifies each single item, instead of barcode data, which only says which product it is. That rebuild became the Digital Twin.</p>
           <p>Events from factories, freight forwarders, warehouses, stores and customers now land in one EPC information system and change the state of the item they describe. The serial behind each OnCode QR code, the authenticity code printed on the product, was mapped to the same EPC. A customer's scan after purchase reaches the same record as a scan in the warehouse.</p>
-          <p>The product work covered requirements, the workflow, and coordinating engineering with the RFID and QR code vendors (Nedap and Digimarc). It also conceived an in-house serialisation service, which guards against leaked labels and makes authenticity checks stronger, and an API that reads and writes customer interactions by item serial. A further step had third-party logistics warehouses send their RFID events straight to On, for more control at a lower cost.</p>
+          <p>The product work covered requirements, the workflow, and coordinating engineering with the RFID and QR code vendors (Nedap and Digimarc). It also added an API that reads and writes customer interactions by item serial.</p>
         </div>
       </div>
     </section>
@@ -69,10 +69,10 @@
       <div class="wrap">
         <h2>How it works</h2>
         <div class="prose">
-          <p>Each item gets a unique serial, encoded in its RFID tag. Every enabled read point, from factory to store, can trace it one by one or in bulk, and the Digital Twin, a live digital record of every item, keeps the ERP in sync. A QR code paired with the same serial carries the item past the sale, into digital workflows such as its status changing from in stock to sold.</p>
+          <p>Each item gets a unique serial, encoded in its RFID tag and paired with its QR code. Every enabled read point, from factory to store, can trace it one by one or in bulk, and the Digital Twin keeps the ERP in sync. After the sale, the QR code carries the item into digital workflows such as returns, warranty claims and authenticity checks.</p>
           <p>More than 40M items a year carry their own serial. Every read, by an RFID reader or a customer&#39;s phone camera, becomes an event in that item&#39;s life: commissioned, label tested, finished, checked for quality, shipped, received, stocked, sold, returned, claimed under warranty, checked for authenticity, resold second-hand and checked for recycling.</p>
           <p>Before, items were tracked by manual barcode reads. Scan events now take over the manual steps in stock counts, in stock moves to virtual locations that track financial value (damaged, sellable and non-sellable goods, visual merchandising), in inbound and outbound shipments, and in the sync with the ERP.</p>
-          <p>Underneath sits an event-driven architecture built on the Electronic Product Code standard, with warehouse scan-point APIs, supply-chain location standards, an in-house serialisation service, and vendor capabilities brought in-house.</p>
+          <p>Underneath sits an event-driven architecture on the EPC standard, with APIs for warehouse scan points and a standard location ID for every site.</p>
         </div>
       </div>
     </section>
@@ -96,7 +96,7 @@
         <h2>Decisions that mattered</h2>
         <div class="grid three decisions">
           <div class="decision"><h3>Standards are product decisions</h3><p>Modelling the Digital Twin on Electronic Product Code events and adopting Global Location Numbers (GLN, the standard IDs for sites and docks) looked like technical details. In practice they set how fast new partners and use cases could join.</p></div>
-          <div class="decision"><h3>Observe before you model</h3><p>Interviews described how stores managed inventory. Watching them showed how they really did it, including their use of virtual locations. The retail data model was rebuilt before rollout, while the change was still cheap.</p></div>
+          <div class="decision"><h3>Own what you need to control</h3><p>An in-house serialisation service replaced a vendor setup, guarding against leaked labels and making authenticity checks stronger. Third-party logistics warehouses send their RFID events straight to On, for more control at a lower cost.</p></div>
           <div class="decision"><h3>Exceptions are the product</h3><p>Above 99.9% traceability, the remaining fraction still made most of the work across 100+ stores. A Pareto analysis of support tickets picked the few features that mattered, and that cut manual interventions by 70%.</p></div>
         </div>
       </div>
