@@ -110,6 +110,46 @@ const charts = {
     return k;
   },
 
+  onai(svg) {
+    const k = new Sketch(svg, 53);
+    k.text("AI in daily use", 14, 28, 0, 24, "start", 700);
+    k.underline2(14, 150, 36, 250);
+    // lane 1: RFID self-service
+    k.text("RFID self-service", 14, 66, 400, 17, "start", 700);
+    k.box(14, 80, 84, 44, 500, 400);
+    k.text("a question", 56, 100, 750, 14, "middle");
+    k.text("from a team", 56, 116, 800, 14, "middle");
+    k.arrow([[100, 102], [112, 101], [122, 102]], 900, 250);
+    k.fill(124, 76, 112, 52, BLUE, 1100, 500); k.box(124, 76, 112, 52, 1000, 450);
+    k.text("knowledge base", 180, 98, 1300, 13.5, "middle", 700);
+    k.text("approved docs only", 180, 116, 1400, 13, "middle");
+    k.arrow([[238, 102], [250, 101], [262, 102]], 1550, 250);
+    k.fill(264, 80, 82, 44, TEAL, 1750, 450); k.box(264, 80, 82, 44, 1650, 400);
+    k.text("answered,", 305, 100, 1900, 14, "middle");
+    k.text("no queue", 305, 116, 1950, 14, "middle");
+    // lane 2: authenticity lookup
+    k.text("Authenticity lookup", 14, 170, 2200, 17, "start", 700);
+    k.box(14, 196, 84, 44, 2300, 400);
+    k.text("QR photo", 56, 216, 2550, 14, "middle");
+    k.text("at customs", 56, 232, 2600, 14, "middle");
+    k.arrow([[100, 218], [112, 217], [122, 218]], 2700, 250);
+    k.fill(124, 192, 112, 52, BLUE, 2900, 500); k.box(124, 192, 112, 52, 2800, 450);
+    k.text("item record", 180, 214, 3100, 15, "middle", 700);
+    k.text("origin, sale, scans", 180, 232, 3200, 13, "middle");
+    k.arrow([[238, 208], [250, 200], [262, 194]], 3350, 260);
+    k.fill(264, 178, 82, 30, TEAL, 3550, 400); k.box(264, 178, 82, 30, 3450, 350);
+    k.text("genuine", 305, 198, 3650, 14, "middle");
+    k.arrow([[238, 228], [250, 236], [262, 242]], 3800, 260, CORAL);
+    k.fill(264, 228, 82, 30, CORAL, 4000, 400); k.box(264, 228, 82, 30, 3900, 350, { stroke: CORAL });
+    k.text("cloned code?", 305, 248, 4100, 13, "middle");
+    // what it changes
+    k.line(14, 282, 346, 282, 4400, 500, { stroke: SLATE, strokeWidth: 1 });
+    k.text("Teams set up stores alone", 14, 310, 4700, 18, "start", 700, TEAL);
+    k.text("Customs checks in one lookup", 14, 336, 4900, 18, "start", 700, BLUE);
+    k.text("the model reads, the software decides", 14, 360, 5200, 14, "start", 400, SLATE);
+    return k;
+  },
+
   data(svg) {
     const k = new Sketch(svg, 41);
     k.text("Every read, one record", 14, 28, 0, 24, "start", 700);
